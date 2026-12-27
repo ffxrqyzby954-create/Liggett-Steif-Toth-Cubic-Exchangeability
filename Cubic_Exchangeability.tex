@@ -1,0 +1,275 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[letterpaper,textwidth=6.08in,textheight=8.62in,centering]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{20,61,101}
+\usepackage[colorlinks,allcolors=ink,bookmarksnumbered]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,d}
+\allowdisplaybreaks[2]
+\raggedbottom
+\newcommand{\ii}{\mathrm i}
+\newcommand{\C}{\mathbb C}
+\newcommand{\abs}[1]{\left|#1\right|}
+\hypersetup{pdftitle={Infinite exchangeability with a three-body mean-field interaction},pdfauthor={Zhouding Liu}}
+\title[Infinite exchangeability with a three-body interaction]{Infinite exchangeability with a three-body mean-field interaction}
+\author{Zhouding Liu}
+\address{Independent researcher}
+\date{December 27, 2026}
+\subjclass[2020]{Primary 60G09, 82B20. Secondary 44A10, 44A60}
+\keywords{Infinite exchangeability, Curie--Weiss model, three-body interaction,
+mixture of product measures, truncated moments, Laplace transform}
+\begin{document}
+\begin{abstract}
+Consider the Curie--Weiss model with Hamiltonian
+$hS+J_2 S^2/(2n)+J_3 S^3/(6n^2)$, where $S$ is the sum of the
+$n$ spins. For every $J_2>0$ we give an explicit interval of
+nonzero $J_3$ for which the law is a mixture of iid spin laws
+for every $n$ and every external field. This answers Question~1.8
+of Liggett, Steif and T\'oth in the negative. More generally
+the conclusion holds for analytic perturbations of the quadratic
+interaction subject to a bound on a complex rectangle. We first
+approximate the weights by the Laplace transform of a positive
+density. An exponentially small polynomial correction then
+matches all the magnetization values exactly.
+\end{abstract}
+\maketitle
+
+\section{The question}
+
+For $\sigma\in\{-1,1\}^n$ write $S=\sum_{i=1}^n\sigma_i$.
+Give a configuration probability proportional to
+\begin{equation}\label{eq:model}
+          \exp\left(hS+\frac{J_2}{2n}S^2+\frac{J_3}{6n^2}S^3\right).
+\end{equation}
+A law is infinitely extendible if it is the marginal on the
+first $n$ coordinates of an infinite exchangeable sequence.
+For a binary alphabet this is equivalent to being a mixture
+of iid spin laws. The mixing measure can depend on $n$.
+
+Liggett, Steif and T\'oth \cite[Question~1.8]{LST} asked
+whether each fixed nonzero $J_3$ precludes infinite extendibility
+for all sufficiently large $n$. They proved this for
+$|J_3|>J_2$ at zero external field and explained why the choice
+of field is immaterial. For a fixed size and $J_2>0$ they
+also noted that sufficiently small perturbations preserve
+extendibility. The issue is whether a single perturbation
+can work for all sizes.
+
+\begin{theorem}\label{thm:cubic}
+For $a=J_2>0$ let $H=\max(\sqrt a,1/\sqrt a)$. If
+\begin{equation}\label{eq:bound}
+                  |J_3|\le \frac{a^{3/2}}{300H},
+\end{equation}
+then \eqref{eq:model} is infinitely extendible for every
+$n\ge1$ and $h\in\R$. In particular one can take $J_2=1$
+and $J_3=1/300$.
+\end{theorem}
+
+We will match the weights for individual configurations.
+The binomial multiplicities thus play no role in the moment
+calculation. There are only $n+1$ different values of the
+magnetization. This leaves room to correct the transform
+away from those points. The useful feature of the quadratic
+interaction is that inversion on a finite vertical segment
+already gives a strictly positive density on a large interval.
+An analytic perturbation changes the saddle point, but a
+bound on its second derivative keeps the integral there
+close to a positive Gaussian integral. We choose the length
+of the segment and the interval of integration so that the
+error in every required weight is much smaller than the density
+on a fixed interior interval. On that smaller interval the
+change to ordinary moments costs at most an exponential
+factor in the degree. Keeping track of this factor gives
+a single perturbation bound independent of the number of spins.
+
+\begin{theorem}\label{thm:analytic}
+Let $a,H$ be as in Theorem~\ref{thm:cubic} and put
+\[
+    D_H=\{z\in\C:|\Re z|\le24H,\ |\Im z|\le64H\}.
+\]
+Suppose $f(z)=z^2/2+g(z)$ is analytic on a neighborhood of
+$D_H$ and real on the real axis there. Assume that
+\[
+          g(0)=g'(0)=0,\qquad \sup_{D_H}|g''|\le1/4 .
+\]
+For every $n\ge1$ there is a finite positive measure $\mu_n$
+supported on $[-16H,16H]$ satisfying
+\begin{equation}\label{eq:moment}
+ \int e^{\sqrt a\, S t}\,\mu_n(\dd t)
+       =\exp\{nf(\sqrt a\, S/n)\},\qquad
+             S=-n,-n+2,\ldots,n .
+\end{equation}
+Consequently the weights $\exp\{hS+nf(\sqrt a\, S/n)\}$
+give an infinitely extendible law for every $h$.
+\end{theorem}
+
+Indeed, given \eqref{eq:moment}, weight $\mu_n$ by
+$(2\cosh(h+\sqrt a\, t))^n$ and normalize. Conditional on
+$t$ take iid spins with probabilities proportional to
+$\exp((h+\sqrt a\,t)\sigma_i)$. Multiplication and integration
+give exactly the stated weights. For Theorem~\ref{thm:cubic}
+use $g(z)=J_3 z^3/(6a^{3/2})$. Since $|z|<69H$ on $D_H$,
+\eqref{eq:bound} implies the required derivative bound.
+
+\section{A positive approximate transform}
+
+Write $R=16H$, $T=64H$ and $c=2H$. For $|t|\le R$ put
+\begin{equation}\label{eq:inverse}
+ w_n(t)=\frac{n}{2\pi\ii}\int_{c-\ii T}^{c+\ii T}
+                        \exp\{n(f(z)-zt)\}\dd z .
+\end{equation}
+Conjugation symmetry makes this real. We will use two bounds
+on $f$. On the real interval $3/4\le f''\le5/4$ and
+$3x^2/8\le f(x)\le5x^2/8$. Taylor's formula along a vertical
+segment gives
+\begin{equation}\label{eq:vert}
+ \abs{g(x+\ii v)-g(x)-\ii v g'(x)}\le v^2/8,\qquad
+ \Re f(x+\ii v)\le 5x^2/8-3v^2/8 .
+\end{equation}
+
+\begin{lemma}\label{lem:pos}
+For $|t|\le R$ and every $n\ge1$,
+\[
+                  w_n(t)\ge\frac{\sqrt n}{5}e^{-2nt^2/3}.
+\]
+\end{lemma}
+\begin{proof}
+There is a unique real $u$ in $[-24H,24H]$ with $f'(u)=t$,
+and $|u|\le4|t|/3$. Move the contour to $\Re z=u$.
+On the two horizontal segments \eqref{eq:vert} gives
+\[
+       \Re(f(z)-zt)\le (360-1536+384)H^2=-792H^2 .
+\]
+Their total contribution in absolute value is at most
+$48nH e^{-792nH^2}$, including the prefactor in
+\eqref{eq:inverse}.
+
+On the new vertical line, factoring out $\exp\{n(f(u)-ut)\}$
+leaves the integral
+\[
+ \frac n{2\pi}\int_{-T}^T e^{-nv^2/2}
+       \exp\{n(g(u+\ii v)-g(u)-\ii v g'(u))\}\dd v .
+\]
+Replacing the second exponential by one costs at most
+\[
+ \frac n{2\pi}\int_\R e^{-nv^2/2}(e^{nv^2/8}-1)\dd v
+        =\sqrt{\frac n{2\pi}}\left(\frac2{\sqrt3}-1\right).
+\]
+The Gaussian mass omitted beyond $T$, relative to the full
+integral, is at most $1/(nT^2)$ by the variance bound. Thus
+the displayed vertical integral after factorization is at least
+$0.8\sqrt{n/(2\pi)}$. Finally $f(u)-ut\ge-2t^2/3$ by minimizing
+$3u^2/8-ut$. Subtracting the horizontal bound gives the result,
+since $2t^2/3\le171H^2$ and $H,n\ge1$.
+\end{proof}
+
+\begin{lemma}\label{lem:error}
+For $|y|\le H$ real and $n\ge1$,
+\[
+ \abs{\int_{-R}^R e^{nyt}w_n(t)\dd t-e^{nf(y)}}\le e^{-77nH^2}.
+\]
+\end{lemma}
+\begin{proof}
+Integrate first in $t$ in \eqref{eq:inverse}. This gives
+\[
+   \frac1{2\pi\ii}\int_{c-\ii T}^{c+\ii T}
+       e^{nf(z)}
+          \frac{e^{nR(z-y)}-e^{-nR(z-y)}}{z-y}\dd z .
+\]
+Move the contour of the first term to $-R$ and that of the
+second to $R$. Since $c>y$ the first crosses a pole with
+residue $e^{nf(y)}$ and the second crosses none. On each
+new vertical segment the real part of the exponent divided by
+$n$ is at most
+\[
+               5R^2/8-R^2+RH=-80H^2 .
+\]
+On all horizontal segments it is at most
+$(360-1536+16\cdot25)H^2=-776H^2$ by \eqref{eq:vert}.
+On the displaced contours $|z-y|\ge15H$ and their total length
+is at most $328H$. The resulting error is bounded by
+$4e^{-80nH^2}$, proving the lemma.
+\end{proof}
+
+\section{Correcting the finite list of moments}
+
+\begin{lemma}\label{lem:poly}
+For real $e_0,\ldots,e_n$, $n\ge1$, there is a polynomial $Q$
+of degree at most $n$ with
+\[
+   \int_1^2 x^k Q(x)\dd x=e_k\quad(0\le k\le n),\qquad
+   \sup_{[1,2]}|Q|\le e^{7n}\max_k|e_k|.
+\]
+\end{lemma}
+\begin{proof}
+On polynomials of degree at most $n$ let $L(x^k)=e_k$, extended
+linearly. Take the shifted Legendre polynomials
+\[
+ P_j(x)=\frac1{j!}\frac{\dd^j}{\dd x^j}
+                         \big((x-1)^j(x-2)^j\big).
+\]
+They are orthogonal for Lebesgue measure on $[1,2]$ with squared
+norm $1/(2j+1)$. Indeed integration by parts $j$ times annihilates
+every lower degree, and for the squared norm gives
+$\binom{2j}j\int_1^2(x-1)^j(2-x)^j\dd x=1/(2j+1)$.
+The product rule gives
+\[
+ P_j(x)=\sum_{i=0}^j\binom ji^2 (x-1)^i(x-2)^{j-i}.
+\]
+The sum of absolute monomial coefficients is at most
+$3^j\binom{2j}j\le12^j$ and the supremum on $[1,2]$ is at
+most $4^j$. The polynomial $Q=\sum_{j=0}^n(2j+1)L(P_j)P_j$
+therefore represents $L$ by integration and has supremum at
+most $(n+1)^2 48^n\max_k|e_k|$, which suffices.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:analytic}]
+Push the measure $e^{-n\sqrt a\,t} w_n(t)\dd t$ on $[-R,R]$
+forward by $x=e^{2\sqrt a\,t}$ to obtain $\nu$. Its $k$th
+moment is the approximate transform at
+$y=\sqrt a(2k/n-1)$. Let $e_k$ be $e^{nf(y)}$ minus this
+moment. By Lemma~\ref{lem:error}, $\max_k|e_k|\le e^{-77nH^2}$.
+
+The interval $[1,2]$ corresponds to $0\le t\le H$, where
+Lemma~\ref{lem:pos} gives the following lower bound for the
+density of $\nu$.
+\[
+  \frac{x^{-1-n/2}}{2\sqrt a}w_n\left(\frac{\log x}{2\sqrt a}\right)
+     \ge\frac{\sqrt n}{20H}\,2^{-n/2}e^{-2nH^2/3}
+     \ge e^{-6nH^2}.
+\]
+Apply Lemma~\ref{lem:poly}. Adding $Q(x)\ind_{[1,2]}(x)\dd x$
+to $\nu$ leaves a positive measure, since the correction has
+size at most $e^{-70nH^2}$. Its moments now have exactly the
+prescribed values. Pull this measure back to $t$ and multiply
+by $e^{n\sqrt a\,t}$ to obtain $\mu_n$ in \eqref{eq:moment}.
+The mixture argument following the theorem completes the proof.
+\end{proof}
+
+The same proof allows an additional absolute error at most
+$e^{-77nH^2}$ in each prescribed weight before the external
+field is applied. In particular the vector of weights lies
+in the interior of the finite moment cone. No agreement of
+the transform with the prescribed exponential on an entire
+real interval is needed.
+
+\begin{thebibliography}{9}
+\bibitem{LST}
+T.~M. Liggett, J.~E. Steif and B. T\'oth (2007).
+\href{https://doi.org/10.1214/009117906000001033}{Statistical mechanical
+systems on complete graphs, infinite exchangeability, finite extensions
+and a discrete finite moment problem}.
+\emph{Ann. Probab.} \textbf{35}, 867--914.
+\end{thebibliography}
+\end{document}

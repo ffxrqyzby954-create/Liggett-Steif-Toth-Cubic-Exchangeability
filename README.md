@@ -4,7 +4,7 @@
 
 [Paper](Cubic_Exchangeability.pdf) · [LaTeX source](Cubic_Exchangeability.tex) · [Finite checks](check_cubic.py)
 
-AI-assisted research preprint. It has not undergone independent peer review.
+This preprint has not undergone independent peer review.
 
 ## Question 1.8 of Liggett, Steif and Tóth
 
